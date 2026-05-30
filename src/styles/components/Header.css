@@ -1,0 +1,13 @@
+.glass-nav__account {
+  margin-left: 8px;
+  color: var(--color-on-surface-variant);
+  transition: transform 0.2s ease;
+}
+
+.glass-nav__account:hover {
+  transform: scale(1.05);
+}
+
+.glass-nav__account-icon {
+  color: var(--color-primary);
+}

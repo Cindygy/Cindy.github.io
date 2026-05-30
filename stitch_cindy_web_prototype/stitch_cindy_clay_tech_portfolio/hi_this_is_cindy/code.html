@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cindy - 个人主页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;700;800;900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .clay-card {
+            background: #ffffff;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.05),
+                0 4px 6px rgba(0,0,0,0.02),
+                inset 0 2px 4px rgba(255,255,255,0.9),
+                inset 0 -2px 4px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .clay-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.08),
+                0 10px 15px rgba(0,0,0,0.03),
+                inset 0 2px 4px rgba(255,255,255,0.9),
+                inset 0 -2px 4px rgba(0,0,0,0.05);
+        }
+
+        .clay-button-primary {
+            background: #a7009d; /* Secondary from theme as it matches the high-energy vibe */
+            box-shadow: 
+                0 8px 20px rgba(167, 0, 157, 0.3),
+                inset 0 2px 4px rgba(255,255,255,0.4),
+                inset 0 -2px 4px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+
+        .clay-button-primary:active {
+            transform: scale(0.95);
+            box-shadow: inset 4px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .clay-button-secondary {
+            background: #f9f1ff;
+            color: #630ed4;
+            box-shadow: 
+                0 8px 20px rgba(99, 14, 212, 0.1),
+                inset 0 2px 4px rgba(255,255,255,0.9),
+                inset 0 -2px 4px rgba(0,0,0,0.05);
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px) rotate(0deg); }
+            50% { transform: translate(0, 20px) rotate(5deg); }
+            100% { transform: translate(0, -0px) rotate(0deg); }
+        }
+
+        .text-gradient-hero {
+            background: linear-gradient(to right, #4a4455, #630ed4, #ffaced);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body {
+            background-color: #fef7ff;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-surface": "#1d1a24",
+                    "surface-container-low": "#f9f1ff",
+                    "on-primary-container": "#ede0ff",
+                    "on-secondary-fixed": "#390035",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#006d9c",
+                    "surface-container-highest": "#e7e0ee",
+                    "primary-container": "#7c3aed",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffaced",
+                    "surface": "#fef7ff",
+                    "primary": "#630ed4",
+                    "on-tertiary-fixed": "#001e2f",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-primary": "#d2bbff",
+                    "on-secondary-fixed-variant": "#83007b",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#4a4455",
+                    "error": "#ba1a1a",
+                    "tertiary": "#005479",
+                    "surface-bright": "#fef7ff",
+                    "inverse-on-surface": "#f6eefd",
+                    "surface-container-high": "#ede5f4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f3ebfa",
+                    "on-primary-fixed": "#25005a",
+                    "secondary-container": "#d100c5",
+                    "secondary": "#a7009d",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "outline-variant": "#ccc3d8",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "tertiary-fixed": "#c9e6ff",
+                    "on-background": "#1d1a24",
+                    "secondary-fixed": "#ffd7f2",
+                    "primary-fixed": "#eaddff",
+                    "on-tertiary-container": "#cfe9ff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "surface-dim": "#dfd7e6",
+                    "surface-variant": "#e7e0ee",
+                    "surface-tint": "#732ee4",
+                    "inverse-surface": "#332f3a",
+                    "background": "#fef7ff",
+                    "outline": "#7b7487"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "24px",
+                    "gutter": "32px",
+                    "unit": "8px",
+                    "container-padding-desktop": "80px",
+                    "section-gap": "120px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Nunito Sans"],
+                    "label-sm": ["DM Sans"],
+                    "display-lg": ["Nunito Sans"],
+                    "headline-lg": ["Nunito Sans"],
+                    "headline-md": ["Nunito Sans"],
+                    "display-lg-mobile": ["Nunito Sans"],
+                    "body-lg": ["DM Sans"],
+                    "body-md": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.1", "fontWeight": "900"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar: Glass-Clay Capsule -->
+<nav class="fixed top-4 left-4 z-50 rounded-full px-6 py-3 w-fit bg-white/80 dark:bg-surface/80 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.1),0_4px_6px_rgba(0,0,0,0.05),inset_0_2px_4px_rgba(255,255,255,0.8),inset_0_-2px_4px_rgba(0,0,0,0.1)] flex items-center gap-gutter">
+<div class="font-headline-lg text-headline-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-on-surface to-secondary mr-4">Cindy</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-all duration-300" href="#">个人主页</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-md text-headline-md" href="#">作品</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-md text-headline-md" href="#">联系我</a>
+</div>
+<div class="ml-4 flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:scale-105 transition-transform duration-300 active:scale-95">account_circle</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col justify-center items-center px-container-padding-mobile md:px-container-padding-desktop pt-24 overflow-hidden">
+<!-- Floating Decorative Elements -->
+<div class="absolute top-[15%] left-[10%] w-32 h-32 bg-primary/20 rounded-[40px] floating blur-sm opacity-60"></div>
+<div class="absolute bottom-[20%] right-[5%] w-48 h-48 bg-secondary/10 rounded-full floating blur-md opacity-40" style="animation-delay: -2s;"></div>
+<div class="absolute top-[40%] right-[15%] w-16 h-16 bg-tertiary/20 rounded-xl floating blur-[2px]" style="animation-delay: -4s;"></div>
+<div class="relative z-10 text-center max-w-4xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-gradient-hero mb-unit-4 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+                HI THIS IS CINDY
+            </h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-unit-8 max-w-2xl mx-auto">
+                跨界生物医学工程与 AI 医疗，深耕医疗信息化 12 年，致力于用科技重塑生命健康。
+            </p>
+<div class="flex flex-col md:flex-row gap-gutter justify-center items-center">
+<button class="clay-button-primary px-unit-8 py-unit-3 rounded-full text-white font-headline-md text-headline-md hover:scale-105 transition-all">
+                    Contact Me
+                </button>
+<button class="clay-button-secondary px-unit-8 py-unit-3 rounded-full font-headline-md text-headline-md hover:scale-105 transition-all">
+                    View Works
+                </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Section: About Me -->
+<section class="py-section-gap px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 auto-rows-[200px]">
+<!-- Large Focus Card -->
+<div class="md:col-span-8 md:row-span-2 clay-card rounded-[40px] p-10 flex flex-col justify-between overflow-hidden relative group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative z-10">
+<span class="inline-block px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full text-label-sm font-label-sm mb-6">AI Medical Expert</span>
+<h2 class="font-headline-xl text-headline-xl mb-6">4 年 AI 医疗先锋探索</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        在人工智能与医疗场景的深度融合中，我主导了多项智慧医疗解决方案的落地，涵盖医学影像辅助诊断与临床决策支持系统（CDSS）。
+                    </p>
+</div>
+<div class="relative z-10 flex items-center gap-4 text-primary font-bold">
+<span>了解更多 AI 案例</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<!-- Small Square Card -->
+<div class="md:col-span-4 md:row-span-2 clay-card rounded-[40px] p-10 flex flex-col items-center justify-center text-center bg-secondary-container/5">
+<div class="w-24 h-24 bg-white rounded-3xl shadow-xl flex items-center justify-center mb-8 clay-card">
+<span class="material-symbols-outlined text-5xl text-secondary" style="font-variation-settings: 'FILL' 1;">medical_information</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-4">8 年</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    深厚医疗信息化背景<br/>从核心业务系统到全院级集成
+                </p>
+</div>
+<!-- Education Card -->
+<div class="md:col-span-4 md:row-span-2 clay-card rounded-[40px] p-10 bg-surface-container flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">学术根基</h3>
+<p class="font-headline-lg text-headline-lg">北京理工大学</p>
+<p class="font-body-md text-body-md text-on-surface-variant">生物医学工程背景</p>
+</div>
+<div class="h-1 bg-outline-variant w-full rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+<!-- Skills Bento -->
+<div class="md:col-span-5 md:row-span-2 clay-card rounded-[40px] p-10 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md mb-6">核心领域</h3>
+<div class="flex flex-wrap gap-3">
+<span class="px-6 py-3 rounded-full bg-white clay-card text-on-surface font-label-sm">智能诊断</span>
+<span class="px-6 py-3 rounded-full bg-white clay-card text-on-surface font-label-sm">临床信息化</span>
+<span class="px-6 py-3 rounded-full bg-white clay-card text-on-surface font-label-sm">数据建模</span>
+<span class="px-6 py-3 rounded-full bg-white clay-card text-on-surface font-label-sm">NLP 医疗</span>
+<span class="px-6 py-3 rounded-full bg-white clay-card text-on-surface font-label-sm">产品策略</span>
+</div>
+</div>
+<!-- Visual Interest Card -->
+<div class="md:col-span-3 md:row-span-2 clay-card rounded-[40px] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A futuristic medical laboratory setup with soft ambient lighting and claymorphic digital screens displaying complex DNA structures and AI-driven biological data. The environment is clean and optimistic, using a palette of soft whites, deep purples, and vibrant pink accents, perfectly reflecting Cindy's professional background in biomedical engineering and AI healthcare." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsbPlesm9S8heSIPQ85ymLzJw5ywXZ5AzYZ-sxJ6pv4AD9g4RhP9sEyKPrK5GVYpqTHh3ODxcM49eHYc02NJbV2Mv3-hNA_jJ3n9JrdrWOlUpdRNamgFP81kx5kxlg7vexMG_0UWZ5nxNFYlTxp9Gw38HDF7rQZdupddYxUGVu24DwcVShmu3f4pA7JX8j9W68QtukdKU7pCnYZKwxJ_Sdm-79qzijqK9R13kJpMsJ6tESRkZlGSl5gUa2uFYRq1GcbLbWdzMbbIQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+<p class="text-white font-headline-md text-headline-md">智慧科技<br/>守护健康</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-unit-8 bg-transparent">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding-desktop max-w-[1280px] mx-auto">
+<div class="font-headline-md text-headline-md font-extrabold text-primary mb-4 md:mb-0">Cindy</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-center md:text-left mb-4 md:mb-0">
+                © 2024 Cindy. Built with High-Fidelity Claymorphism.
+            </div>
+<div class="flex gap-gutter">
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Scroll Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.clay-card');
+            
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in', 'fade-in', 'slide-in-from-bottom-8', 'duration-700');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body></html>
