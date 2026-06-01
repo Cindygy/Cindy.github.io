@@ -14,108 +14,92 @@ function Contact() {
 
   return (
     <div className="contact page-enter">
+      <section className="contact__hero page-container">
+        <h1 className="contact__hero-title display-lg">让我们开始新的合作</h1>
+        <p className="contact__hero-sub body-lg">
+          欢迎咨询医疗 AI 产品合作。无论是技术交流、项目合作还是职业机会，我都很乐意与您探讨。
+        </p>
+      </section>
+
       <main className="contact__main page-container">
-        <section className="contact__profile">
+        <aside className="contact__profile clay-card clay-card--static">
           <div className="contact__avatar-wrap">
-            <div className="contact__avatar-halo" />
-            <div className="contact__avatar clay-orb avatar-glow">
-              <img src={IMAGES.avatar} alt="Cindy 头像" />
+            <div className="contact__avatar-ring contact__avatar-ring--outer" />
+            <div className="contact__avatar-ring contact__avatar-ring--inner" />
+            <div className="contact__avatar">
+              <img src={IMAGES.avatar} alt="葛洋" />
             </div>
           </div>
-
-          <div className="contact__intro">
-            <h1 className="display-lg">
-              让我们开始
-              <br />
-              <span className="contact__accent">新的合作</span>
-            </h1>
-            <p className="body-lg">
-              无论是项目咨询、技术交流还是简单的问候，我随时准备聆听您的想法。
-            </p>
-          </div>
-
-          <div className="contact__orbs">
+          <h2 className="contact__name headline-lg">葛洋</h2>
+          <p className="contact__role">高级 AI 产品经理</p>
+          <div className="contact__quick">
             {CONTACT_METHODS.map((method) => (
               <a
                 key={method.label}
-                href={
-                  method.icon === 'mail'
-                    ? `mailto:${method.value}`
-                    : method.icon === 'call'
-                      ? `tel:${method.value.replace(/\s/g, '')}`
-                      : '#'
-                }
-                className="contact__orb-item"
-                title={method.value}
+                href={method.href}
+                className="contact__quick-btn"
+                title={method.label}
+                aria-label={method.label}
               >
-                <div className="contact__orb clay-orb">
-                  <Icon name={method.icon} size={32} />
-                </div>
-                <span className="label-sm">{method.label}</span>
+                <Icon name={method.icon} size={22} />
               </a>
             ))}
           </div>
-        </section>
+        </aside>
 
         <section className="contact__form-section">
           <div className="clay-card clay-card--static contact__form-card">
-            <div className="contact__form-glow" />
-            <div className="contact__form-inner">
-              <div>
-                <h2 className="headline-lg">发送消息</h2>
-                <p className="body-md">请填写下方表单，我会在 24 小时内回复您。</p>
-              </div>
-
-              <form className="contact__form" onSubmit={handleSubmit}>
-                <div className="contact__form-row">
-                  <div className="contact__field">
-                    <label className="label-sm">您的姓名</label>
-                    <input
-                      className="recessed-input"
-                      type="text"
-                      placeholder="如何称呼您？"
-                      required
-                    />
-                  </div>
-                  <div className="contact__field">
-                    <label className="label-sm">联系邮箱</label>
-                    <input
-                      className="recessed-input"
-                      type="email"
-                      placeholder="example@mail.com"
-                      required
-                    />
-                  </div>
-                </div>
-
+            <h2 className="headline-lg">发送消息</h2>
+            <form className="contact__form" onSubmit={handleSubmit}>
+              <div className="contact__form-row">
                 <div className="contact__field">
-                  <label className="label-sm">主题</label>
-                  <select className="recessed-input" defaultValue="项目开发合作">
-                    <option>项目开发合作</option>
-                    <option>设计咨询</option>
-                    <option>工作机会</option>
-                    <option>其他事务</option>
-                  </select>
-                </div>
-
-                <div className="contact__field">
-                  <label className="label-sm">您的留言</label>
-                  <textarea
-                    className="recessed-input contact__textarea"
-                    rows={5}
-                    placeholder="描述您的想法或需求..."
+                  <label className="label-sm">您的姓名</label>
+                  <input
+                    className="recessed-input"
+                    type="text"
+                    placeholder="输入您的姓名"
                     required
                   />
                 </div>
-
-                <div className="contact__submit-wrap">
-                  <button type="submit" className="clay-button-submit">
-                    <span>{submitted ? '消息已发送！' : '发送消息'}</span>
-                    <Icon name="send" />
-                  </button>
+                <div className="contact__field">
+                  <label className="label-sm">电子邮箱</label>
+                  <input
+                    className="recessed-input"
+                    type="email"
+                    placeholder="email@example.com"
+                    required
+                  />
                 </div>
-              </form>
-            </div>
+              </div>
+
+              <div className="contact__field">
+                <label className="label-sm">合作主题</label>
+                <select className="recessed-input" defaultValue="">
+                  <option value="" disabled>
+                    请选择一个主题
+                  </option>
+                  <option>医疗 AI 产品合作</option>
+                  <option>技术交流</option>
+                  <option>职业机会</option>
+                  <option>其他</option>
+                </select>
+              </div>
+
+              <div className="contact__field">
+                <label className="label-sm">留言内容</label>
+                <textarea
+                  className="recessed-input contact__textarea"
+                  rows={5}
+                  placeholder="描述您的需求或想法..."
+                  required
+                />
+              </div>
+
+              <button type="submit" className="clay-button-submit contact__submit">
+                <span>{submitted ? '消息已发送！' : '发送消息'}</span>
+                <Icon name="send" />
+              </button>
+            </form>
           </div>
         </section>
       </main>

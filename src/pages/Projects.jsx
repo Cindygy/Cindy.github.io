@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { PROJECTS } from '../utils/constants'
 import { useClayCardReveal } from '../hooks/useClayCardReveal'
@@ -29,11 +28,9 @@ function Projects() {
     <div className="projects page-enter">
       <main className="projects__main page-container">
         <header className="projects__header">
-          <h1 className="display-lg">
-            Selected <span className="text-gradient-pink">Works</span>
-          </h1>
+          <h1 className="display-lg projects__title">作品展示</h1>
           <p className="body-lg projects__intro">
-            融合前沿科技与人文关怀，探索 AI 驱动下的数字化产品体验边界。以下是我在医疗、工业与跨模态交互领域的深度实践。
+            深耕医疗信息化与 AI 医疗，以下是代表性产品实践
           </p>
         </header>
 
@@ -43,61 +40,60 @@ function Projects() {
               key={project.id}
               className={`clay-card projects__card projects__card--${project.span}`}
             >
-              <div className="projects__card-body">
-                <div className="projects__tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag.label} className={`tag ${tag.className}`}>
-                      {tag.label}
-                    </span>
-                  ))}
-                </div>
-                <h3 className={project.span === 'large' ? 'headline-xl' : 'headline-md'}>
-                  {project.title}
-                </h3>
-                {project.desc && <p className={project.span === 'large' ? 'body-lg' : 'body-md'}>{project.desc}</p>}
-              </div>
-
-              {project.image && (
-                <div
-                  className={`projects__media ${
-                    project.span === 'square' ? 'projects__media--square' : ''
-                  }`}
-                >
-                  <img src={project.image} alt={project.title} />
-                </div>
-              )}
-
-              {project.icon && project.span === 'compact' && (
-                <div className="projects__icon-panel">
-                  <Icon name={project.icon} size={96} className="projects__icon-large" />
-                </div>
-              )}
-
-              {project.icon && project.span === 'mobile' && (
-                <div className="projects__phone">
-                  <div className="projects__phone-inner">
-                    <div className="projects__phone-mic">
-                      <Icon name={project.icon} size={40} className="projects__mic-icon" />
+              {project.span === 'featured' && (
+                <>
+                  <div className="projects__featured-content">
+                    <div className="projects__tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="tag tag-chip">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
+                    <h3 className="headline-lg">{project.title}</h3>
+                    <p className="body-md">{project.desc}</p>
+                    <span className="projects__accent-dot" aria-hidden="true" />
+                  </div>
+                  <div className="projects__media projects__media--featured">
+                    <img src={project.image} alt={project.title} />
+                  </div>
+                </>
+              )}
+
+              {project.span === 'medium' && (
+                <>
+                  <div className="projects__media">
+                    <img src={project.image} alt={project.title} />
+                  </div>
+                  <div className="projects__card-body">
+                    <div className="projects__tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="tag tag-chip">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <h3 className="headline-md">{project.title}</h3>
+                    <p className="body-md">{project.desc}</p>
+                  </div>
+                </>
+              )}
+
+              {project.span === 'compact' && (
+                <div className="projects__compact">
+                  <div className={`projects__compact-icon ${project.iconClass}`}>
+                    <Icon name={project.icon} size={28} />
+                  </div>
+                  <div>
+                    <h3 className="headline-md">{project.title}</h3>
+                    <p className="body-md">{project.desc}</p>
                   </div>
                 </div>
-              )}
-
-              {project.span === 'mobile' && (
-                <Icon name="arrow_outward" className="projects__arrow" size={28} />
               )}
             </article>
           ))}
         </div>
       </main>
-
-      <Link
-        to="/contact"
-        className={`contact-fab${fabHidden ? ' contact-fab--hidden' : ''}`}
-        aria-label="联系我"
-      >
-        <Icon name="mail" size={32} />
-      </Link>
     </div>
   )
 }

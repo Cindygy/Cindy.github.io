@@ -16,9 +16,12 @@ function splashCursorJsxPlugin() {
   }
 }
 
+// GitHub Pages：仓库 Cindygy.github.io → https://cindygy.github.io/
+// 项目页仓库 Cindy.github.io 可设置 VITE_BASE_PATH=/Cindy.github.io/
+const basePath = process.env.VITE_BASE_PATH || '/'
+
 export default defineConfig({
-  // 用户站点 https://cindygy.github.io/（仓库名 Cindy.github.io）
-  base: '/',
+  base: basePath,
   plugins: [splashCursorJsxPlugin(), react()],
   build: {
     outDir: 'docs',

@@ -5,12 +5,14 @@ import LoadingScreen from './components/LoadingScreen'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-import About from './pages/About'
 import Projects from './pages/Projects'
 import Contact from './pages/Contact'
 import './styles/App.css'
 
-const LOADING_KEY = 'cindy-visited'
+const LOADING_KEY = 'geyang-visited'
+
+const routerBasename =
+  import.meta.env.BASE_URL === '/' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '')
 
 function AppRoutes() {
   const location = useLocation()
@@ -19,7 +21,6 @@ function AppRoutes() {
     <main key={location.pathname} className="app-main page-enter">
       <Routes location={location}>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
@@ -38,7 +39,7 @@ function App() {
   }, [])
 
   return (
-    <Router>
+    <Router basename={routerBasename}>
       <SplashCursor
         DENSITY_DISSIPATION={3.5}
         VELOCITY_DISSIPATION={2}
@@ -49,7 +50,7 @@ function App() {
         COLOR_UPDATE_SPEED={10}
         SHADING
         RAINBOW_MODE={false}
-        COLOR="#A855F7"
+        COLOR="#FF2D78"
       />
 
       {showLoading ? (

@@ -1,13 +1,21 @@
-.glass-nav__account {
-  margin-left: 8px;
-  color: var(--color-on-surface-variant);
-  transition: transform 0.2s ease;
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--nav-z);
+  display: flex;
+  justify-content: center;
+  padding: 20px var(--container-mobile);
+  pointer-events: none;
 }
 
-.glass-nav__account:hover {
-  transform: scale(1.05);
+.site-header .glass-nav {
+  pointer-events: auto;
 }
 
-.glass-nav__account-icon {
-  color: var(--color-primary);
+@media (min-width: 768px) {
+  .site-header {
+    padding-top: 24px;
+  }
 }

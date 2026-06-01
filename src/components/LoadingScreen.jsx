@@ -29,7 +29,7 @@ function LoadingScreen({ onComplete }) {
         const delay = current > 80 ? 800 : 400
         timeoutId = window.setTimeout(tick, delay)
       } else {
-        setStatusText('Welcome to the Playground')
+        setStatusText('Welcome — AI Healthcare Portfolio')
         completedRef.current = true
         window.setTimeout(() => {
           onComplete?.()
@@ -107,7 +107,7 @@ function LoadingScreen({ onComplete }) {
       <footer className="loading-screen__footer">
         <span className="headline-md loading-screen__footer-brand">{SITE_NAME}</span>
         <span className="body-md loading-screen__footer-copy">
-          © 2024 {SITE_NAME}. Built with High-Fidelity Claymorphism.
+          © 2024 {SITE_NAME}. Crafted for AI Healthcare.
         </span>
       </footer>
     </div>
